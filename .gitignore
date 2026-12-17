@@ -1,0 +1,19 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Maven
+target/
+
+# Java
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

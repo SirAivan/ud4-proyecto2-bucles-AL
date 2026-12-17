@@ -1,0 +1,132 @@
+import java.util.Scanner;
+
+/**
+ * Interfaz de texto de la aplicación: es la única clase que lee del teclado
+ * y escribe en pantalla. Los cálculos los hacen sus colaboradores, que
+ * recibe en el constructor.
+ *
+ * @author
+ */
+public class IUConsola {
+
+    private static final int GENERAR_CODIGO = 1;
+    private static final int VALIDAR_CODIGO = 2;
+    private static final int CALCULAR_ENVIO = 3;
+    private static final int KILOS_MAXIMOS = 4;
+    private static final int DIBUJAR_PILA = 5;
+    private static final int TABLA_PRECIOS = 6;
+    private static final int SALIR = 7;
+
+    private static final int MAX_NUMERO_ENVIO = 9999999;
+    private static final int ALTURA_BARRAS = 3;
+
+    private Scanner teclado;
+    private CalculadoraEnvios calculadora;
+    private PintorEtiquetas pintor;
+
+    public IUConsola(CalculadoraEnvios calculadora, PintorEtiquetas pintor) {
+        this.teclado = new Scanner(System.in);
+        this.calculadora = calculadora;
+        this.pintor = pintor;
+    }
+
+    /**
+     * Muestra el menú y ejecuta la opción elegida, una y otra vez, hasta que
+     * se elige SALIR.
+     */
+    public void iniciar() {
+        // TODO
+    }
+
+    private void mostrarMenu() {
+        System.out.println();
+        System.out.println("========= PaqExpress =========");
+        System.out.println(GENERAR_CODIGO + ". Generar código de seguimiento");
+        System.out.println(VALIDAR_CODIGO + ". Validar código de seguimiento");
+        System.out.println(CALCULAR_ENVIO + ". Calcular precio y entrega");
+        System.out.println(KILOS_MAXIMOS + ". Kilos máximos con un presupuesto");
+        System.out.println(DIBUJAR_PILA + ". Dibujar una pila de paquetes");
+        System.out.println(TABLA_PRECIOS + ". Tabla de precios");
+        System.out.println(SALIR + ". Salir");
+    }
+
+    private void generarCodigo() {
+        int numero = leerEntero("Número de envío", 1, MAX_NUMERO_ENVIO);
+        int codigo = Codigos.generarCodigo(numero);
+        System.out.println("Código de seguimiento: " + codigo);
+        System.out.println("Calle de la cinta: " + Codigos.calcularRaizDigital(numero));
+        System.out.print(pintor.dibujarCodigoBarras(codigo, ALTURA_BARRAS));
+    }
+
+    private void validarCodigo() {
+        int codigo = leerEntero("Código de seguimiento", 0, Integer.MAX_VALUE);
+        if (Codigos.esCodigoValido(codigo)) {
+            System.out.println("El código " + codigo + " es válido");
+        } else {
+            System.out.println("El código " + codigo + " NO es válido");
+        }
+    }
+
+    private void calcularEnvio() {
+        // TODO (fíjate en generarCodigo y dibujarPila)
+    }
+
+    private void calcularKilosMaximos() {
+        // TODO
+    }
+
+    private void mostrarTablaPrecios() {
+        int maxKilos = leerEntero("Hasta cuántos kilos", 1, 20);
+        System.out.print(pintor.dibujarTablaPrecios(calculadora, maxKilos));
+    }
+
+    private void dibujarPila() {
+        int niveles = leerEntero("Niveles", 1, 10);
+        System.out.print(pintor.dibujarPila(niveles));
+    }
+
+    /**
+     * Pide un número entero hasta que se teclea uno válido entre min y max
+     * (ambos incluidos). Si se teclea algo que no es un número, se avisa y
+     * se vuelve a pedir.
+     */
+    private int leerEntero(String mensaje, int min, int max) {
+        // TODO
+        return 0;
+    }
+
+    /**
+     * Pide un número decimal hasta que se teclea uno mayor que 0.
+     */
+    private double leerDecimalPositivo(String mensaje) {
+        // TODO
+        return 0;
+    }
+
+    /**
+     * @return el nombre del día de la semana (1 lunes ... 7 domingo)
+     */
+    private String nombreDia(int dia) {
+        switch (dia) {
+            case 1:
+                return "lunes";
+            case 2:
+                return "martes";
+            case 3:
+                return "miércoles";
+            case 4:
+                return "jueves";
+            case 5:
+                return "viernes";
+            case 6:
+                return "sábado";
+            default:
+                return "domingo";
+        }
+    }
+
+    private void pausa() {
+        System.out.print("Pulsa Intro para continuar...");
+        teclado.nextLine();
+    }
+}
