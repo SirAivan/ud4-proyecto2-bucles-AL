@@ -18,6 +18,7 @@ public class IUConsola {
     private static final int SALIR = 7;
 
     private static final int MAX_NUMERO_ENVIO = 9999999;
+    private static final int MAX_CODIGO = 99999999;
     private static final int ALTURA_BARRAS = 3;
 
     private Scanner teclado;
@@ -59,7 +60,7 @@ public class IUConsola {
     }
 
     private void validarCodigo() {
-        int codigo = leerEntero("Código de seguimiento", 0, Integer.MAX_VALUE);
+        int codigo = leerEntero("Código de seguimiento", 0, MAX_CODIGO);
         if (Codigos.esCodigoValido(codigo)) {
             System.out.println("El código " + codigo + " es válido");
         } else {

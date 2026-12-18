@@ -182,19 +182,42 @@ Los métodos devuelven el dibujo como un `String` en el que **cada línea termin
 Es la única clase que habla con el usuario. Recibe en el constructor la calculadora y el pintor que va a usar, y crea **un único** `Scanner`.
 
 - **`iniciar()`:**
-  - Muestra el menú, pide una opción y la ejecuta.
+  - Muestra el menú con `mostrarMenu()`, que ya viene hecho, pide el número de la opción con `leerEntero` (la programas tú, más abajo) y ejecuta la opción elegida. Usa esos dos métodos, no repitas su código.
   - Lo repite **hasta que se elige Salir** y entonces se despide.
   - Después de cada opción hace una pausa.
 - **`leerEntero(String mensaje, int min, int max)`:**
   - Muestra el mensaje con el rango (por ejemplo, `Opción [1-7]: `) y lee un número.
-  - Si lo tecleado no es un número entero, avisa y vuelve a pedirlo. Usa `hasNextInt()` y descarta la línea con `nextLine()`.
+  - Si lo tecleado no es un número entero, avisa y vuelve a pedirlo. Usa `hasNextInt()` y descarta la línea con `nextLine()` (mira el cuadro «Cómo leer un número sin que falle»).
   - Si el número está fuera del rango, también avisa y vuelve a pedirlo.
 - **`leerDecimalPositivo(String mensaje)`:** igual, pero con un número decimal que debe ser mayor que 0.
 - **`calcularEnvio()`:** pide el peso, el día de registro (1 a 7) y el plazo (1 a 10). Muestra el precio **con dos decimales** (con `printf`) y cuándo se entrega, usando `nombreDia`, que se da hecho.
 - **`calcularKilosMaximos()`:** pide un presupuesto y muestra cuántos kilos se pueden enviar, o un aviso si no llega para nada. El presupuesto se muestra con dos decimales.
 - **`mostrarTablaPrecios()`** se da hecho: pide hasta cuántos kilos y escribe lo que devuelve `PintorEtiquetas.dibujarTablaPrecios`.
 
-Ejemplo de ejecución (lo que teclea el usuario está detrás de cada `:`):
+> **Cómo leer un número sin que falle.** Si el programa llama a `teclado.nextInt()` y el usuario escribe `abc`, el programa se detiene con un error. Para evitarlo, `Scanner` tiene métodos que **comprueban el tipo antes de leer**:
+>
+> | Método | Devuelve `true` si lo siguiente que hay en el teclado es... |
+> |---|---|
+> | `hasNextInt()` | un número entero (`5`, `-3`) |
+> | `hasNextDouble()` | un número decimal (con coma en español: `6,2`) |
+>
+> Igual que `nextInt()`, estos métodos **detienen el programa y esperan a que el usuario teclee algo** y pulse `Intro`. La diferencia es que no consumen lo tecleado: solo comprueban de qué tipo es y lo dejan donde está. Si devuelven `true`, ya puedes leer con `nextInt()` o `nextDouble()` sin riesgo, y no te volverá a pedir nada. Por ejemplo, con lo tecleado `5` la pregunta `hasNextInt()` da `true`; con `abc`, `false`; con `6,2`, `hasNextInt()` da `false` y `hasNextDouble()` da `true`.
+>
+> Falta un detalle importante. Lo que el usuario teclea queda guardado hasta que se lee, incluido el `Intro`. Si el texto era incorrecto y no lo lees, **sigue ahí** y `hasNextInt()` volverá a dar `false` en cada vuelta: el programa se queda en un bucle infinito. Por eso hay que llamar a `nextLine()`, que descarta el resto de la línea. Hazlo siempre después de intentar leer, haya salido bien o mal, para que el `Intro` tampoco moleste en la siguiente lectura.
+>
+> El esquema del método es este:
+>
+> ```
+> repetir mientras el valor no sea válido:
+>     mostrar el mensaje
+>     si el siguiente dato es un número:
+>         leerlo y comprobar el rango
+>     si no:
+>         avisar de que no es un número
+>     descartar la línea con nextLine()
+> ```
+
+Ejemplo de ejecución (lo que teclea el usuario está detrás de cada `:`; los `...` representan la pausa «Pulsa Intro para continuar...» y el menú, que se repiten tras cada opción):
 
 ```
 ========= PaqExpress =========
@@ -205,6 +228,10 @@ Ejemplo de ejecución (lo que teclea el usuario está detrás de cada `:`):
 5. Dibujar una pila de paquetes
 6. Tabla de precios
 7. Salir
+Opción [1-7]: abc
+Eso no es un número entero
+Opción [1-7]: 9
+Fuera de rango
 Opción [1-7]: 1
 Número de envío [1-9999999]: 1234
 Código de seguimiento: 12348
@@ -215,6 +242,25 @@ Calle de la cinta: 1
 12348
 Pulsa Intro para continuar...
 ...
+Opción [1-7]: 1
+Número de envío [1-9999999]: 0
+Fuera de rango
+Número de envío [1-9999999]: 1
+Código de seguimiento: 17
+Calle de la cinta: 1
+|| ||||||||
+|| ||||||||
+|| ||||||||
+17
+...
+Opción [1-7]: 2
+Código de seguimiento [0-99999999]: 12348
+El código 12348 es válido
+...
+Opción [1-7]: 2
+Código de seguimiento [0-99999999]: 12347
+El código 12347 NO es válido
+...
 Opción [1-7]: 3
 Peso (kg): abc
 Eso no es un número
@@ -223,6 +269,23 @@ Día de registro (1 lunes ... 7 domingo) [1-7]: 5
 Plazo en días hábiles [1-10]: 1
 Precio: 10,30 €
 Se entrega dentro de 3 día/s, el lunes
+...
+Opción [1-7]: 3
+Peso (kg): 1
+Día de registro (1 lunes ... 7 domingo) [1-7]: 6
+Plazo en días hábiles [1-10]: 2
+Precio: 3,70 €
+Se entrega dentro de 3 día/s, el martes
+...
+Opción [1-7]: 4
+Presupuesto (€): 0
+Debe ser mayor que 0
+Presupuesto (€): 9
+Con 9,00 € se pueden enviar hasta 5 kg
+...
+Opción [1-7]: 4
+Presupuesto (€): 3
+Con 3,00 € no se puede enviar nada
 ...
 Opción [1-7]: 5
 Niveles [1-10]: 0
