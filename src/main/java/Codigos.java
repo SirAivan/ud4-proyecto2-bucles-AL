@@ -52,7 +52,14 @@ public class Codigos {
      */
     public static int calcularRaizDigital(int numero) {
         // TODO
-        return 0;
+        int resultado;
+        if (numero >= 0 && numero <= 9){
+            resultado = numero;
+            return resultado;
+        } else{
+            resultado = calcularRaizDigital(sumarCifras(numero));
+        }
+        return resultado;
     }
 
     /**
