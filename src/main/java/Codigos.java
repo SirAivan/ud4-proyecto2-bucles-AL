@@ -5,7 +5,7 @@
  * Un código de seguimiento es el número de envío seguido de un dígito de
  * control. Por ejemplo, el envío 1234 tiene el código 12348.
  *
- * @author
+ * @ivanalvarez
  */
 public class Codigos {
 
@@ -15,7 +15,13 @@ public class Codigos {
      */
     public static int contarCifras(int numero) {
         // TODO
-        return 0;
+        int cifras = 0;
+        do{
+            cifras += 1;
+            numero = numero / 10;
+        }
+        while(numero != 0);
+        return cifras;
     }
 
     /**
@@ -24,7 +30,15 @@ public class Codigos {
      */
     public static int sumarCifras(int numero) {
         // TODO
-        return 0;
+        int cifras = 0;
+        int auxiliar = numero;
+        int total = 0;
+        while (auxiliar != 0){
+            cifras = auxiliar % 10;
+            total += cifras;
+            auxiliar = auxiliar / 10;
+        }
+        return total;
     }
 
     /**
