@@ -76,7 +76,31 @@ public class Codigos {
      */
     public static int calcularDigitoControl(int numero) {
         // TODO
-        return 0;
+        int auxiliar;
+        int suma = 0;
+        int cifras = contarCifras(numero);
+        boolean multiplicar = true;
+
+        // para restar una cifra y que el número de cifras sea par se divide entre 10, luego la cifra se añade a auxiliar y se multiplica por lo que corresponde, luego suma lo guarda.
+        while (numero != 0){
+            if (multiplicar){
+                auxiliar = ((numero % 10) * 3);
+                suma += auxiliar;
+                cifras = cifras / 10;
+            } else{
+                auxiliar = (numero % 10);
+                suma += auxiliar;
+                cifras = cifras / 10;
+            }
+            multiplicar = !multiplicar;
+            numero = numero / 10;
+        }
+
+        int digito = 10 - (suma % 10);
+        if (digito == 10){
+            digito = 0;
+        }
+        return digito;
     }
 
     /**
