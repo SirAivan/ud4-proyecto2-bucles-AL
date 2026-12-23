@@ -17,7 +17,7 @@ public class Codigos {
         // TODO
         int cifras = 0;
         do{
-            cifras += 1;
+            cifras++;
             numero = numero / 10;
         }
         while(numero != 0);

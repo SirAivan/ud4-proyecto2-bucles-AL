@@ -69,7 +69,13 @@ public class CalculadoraEnvios {
      */
     public int calcularKilosMaximos(double presupuesto) {
         // TODO
-        return 0;
+        int peso = 1;
+        // mientras el presupuesto sea mayor al precio se aumenta el peso en 1
+        while (presupuesto >= calcularPrecio(peso)){
+            peso++;
+        }
+        // cuando se salga del bucle se resta 1 al peso para devolver el máximo a pagar
+        return peso - 1;
     }
 
     /**
