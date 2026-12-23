@@ -10,6 +10,7 @@
 public class CalculadoraEnvios {
 
     public static final double PRECIO_BASE = 2.50;
+
     /** precio de cada kilo del 1 al 5 */
     public static final double PRECIO_KILO_TRAMO1 = 1.20;
     /** precio de cada kilo del 6 al 10 */
@@ -33,7 +34,32 @@ public class CalculadoraEnvios {
      */
     public double calcularPrecio(double peso) {
         // TODO
-        return 0;
+        double precio;
+        double pesoRedondeado = Math.ceil(peso);
+        double segundoPeso;
+        double tercerPeso;
+
+        /*
+         * Si el peso no supera los 5kg se calcula con ese mismo peso.
+         * Si supera los 6kg se le restan 5 que se guardan en segundoPeso, que representa los 5 primeros kilos
+         * que se calculan según su propio precio, luego se restan esos 5 kilos y se calcula con esas dos variables.
+         * En cualquier otro caso (que sea mayor que 11), aparece tercerPeso, que representan los 5kg que siguen para
+         * que llegue a 10 y se calcule con su precio, al precio original se le restan 10kg y se calcula el precio con esas 3 variables
+         */
+
+        if (pesoRedondeado >= 1 && pesoRedondeado <= 5){
+            precio = Math.round((PRECIO_BASE + pesoRedondeado * PRECIO_KILO_TRAMO1) * 100) / 100.0;
+        } else if (pesoRedondeado >= 6 && pesoRedondeado <= 10){
+            segundoPeso = 5;
+            pesoRedondeado = pesoRedondeado - 5;
+            precio = Math.round((PRECIO_BASE + segundoPeso * PRECIO_KILO_TRAMO1 + pesoRedondeado * PRECIO_KILO_TRAMO2) * 100) / 100.0;
+        } else {
+            segundoPeso = 5;
+            tercerPeso = 5;
+            pesoRedondeado = pesoRedondeado - 10;
+            precio = Math.round((PRECIO_BASE + segundoPeso * PRECIO_KILO_TRAMO1 + tercerPeso * PRECIO_KILO_TRAMO2 + pesoRedondeado * PRECIO_KILO_TRAMO3) * 100) / 100.0;
+        }
+        return precio;
     }
 
     /**
