@@ -110,7 +110,10 @@ public class Codigos {
      */
     public static int generarCodigo(int numero) {
         // TODO
-        return 0;
+        // se multiplica el numero por 10 para dejar un espacio libre al dígito de control, que se suma en la última cifra
+        int repuesto = numero * 10;
+        return repuesto + calcularDigitoControl(numero);
+
     }
 
     /**
@@ -121,6 +124,13 @@ public class Codigos {
      */
     public static boolean esCodigoValido(int codigo) {
         // TODO
-        return false;
+        boolean valido;
+        // la primera condición indica que el código es válido solo si tiene dos o más números, la segunda indica que el último número del código (que se supone que es el dígito de control) debe ser igual al cálculo del dígito de control (sin ese último número)
+        if (contarCifras(codigo) >= 2 && codigo % 10 == calcularDigitoControl(codigo / 10)){
+            valido = true;
+        } else {
+            valido = false;
+        }
+        return valido;
     }
 }
