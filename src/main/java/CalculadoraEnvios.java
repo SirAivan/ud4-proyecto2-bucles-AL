@@ -95,6 +95,12 @@ public class CalculadoraEnvios {
         int habiles = 0;
         int diaActual = diaRegistro;
 
+        /*
+         * Mientras el plazo sea mayor que los dias hábiles, todos los dias incrementan.
+         * Mientras el diaActual sea 6 o 7 (sabado y domingo) solo incrementa el día actual y los días naturales.
+         * Si el diaActual es mayor que 7, su valor pasa a ser 1.
+         */
+
         while (plazoHabiles > habiles){
             diaActual ++;
             naturales ++;
@@ -114,7 +120,24 @@ public class CalculadoraEnvios {
      */
     public int calcularDiaEntrega(int diaRegistro, int plazoHabiles) {
         // TODO
-        return 0;
+        int habiles = 0;
+        int diaActual = diaRegistro;
+
+        /*
+         * Usamos el mismo bucle que el ejercicio anterior pero quitamos naturales, porque no hace falta.
+         * Mantenemos habiles porque sin ellos no tenemos condicion para el bucle.
+         */
+
+        while (plazoHabiles > habiles){
+            diaActual ++;
+            habiles ++;
+            while (diaActual > 5 && diaActual <= 7){
+                diaActual ++;
+            }if (diaActual > 7){
+                diaActual = 1;
+            }
+        }
+        return diaActual;
     }
 
     // Puedes añadir métodos privados de ayuda
