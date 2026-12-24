@@ -91,7 +91,22 @@ public class CalculadoraEnvios {
      */
     public int calcularDiasNaturales(int diaRegistro, int plazoHabiles) {
         // TODO
-        return 0;
+        int naturales = 0;
+        int habiles = 0;
+        int diaActual = diaRegistro;
+
+        while (plazoHabiles > habiles){
+            diaActual ++;
+            naturales ++;
+            habiles ++;
+            while (diaActual > 5 && diaActual <= 7){
+                diaActual ++;
+                naturales ++;
+            }if (diaActual > 7){
+                diaActual = 1;
+            }
+        }
+        return naturales;
     }
 
     /**
