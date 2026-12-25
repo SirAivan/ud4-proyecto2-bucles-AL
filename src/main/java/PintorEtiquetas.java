@@ -3,7 +3,7 @@
  * Los métodos no escriben en pantalla: devuelven el dibujo como un String
  * en el que cada línea termina con un salto de línea ("\n").
  *
- * @author
+ * @Ivan Alvarez
  */
 public class PintorEtiquetas {
 
@@ -19,7 +19,49 @@ public class PintorEtiquetas {
      */
     public String dibujarCaja(int ancho, int alto) {
         // TODO
-        return "";
+        /*
+         * guion y barra guardan los espacios para los guiones y las barras del resultado final.
+         * tapas representa la parte de arriba y de abajo de la caja.
+         * bordes representa los lados de la caja, se inicializa para que no de error.
+         */
+        String guion = "";
+        String barra = "";
+        String tapas;
+        String bordes = "";
+
+        /*
+         * El primer bucle acumula el número necesario de guiones en función del ancho.
+         * Mientras espacio sea inferior al ancho establecido se siguen añadiendo guiones.
+         */
+        for (int espacio = 0; espacio < ancho; espacio ++){
+
+            guion += "-";
+
+        }
+
+        // El resultado se guarda en la variable tapas
+        tapas = String.format("+%s+\n", guion);
+
+        /*
+         * El segundo bucle acumula el número de espacios necesario para los extremos.
+         * Se usa ancho de tope para el bucle porque el ancho de los extremos depende de él.
+         */
+        for (int espacio = 0; espacio < ancho; espacio ++){
+
+            barra += " ";
+
+
+        }
+
+        /*
+         * El tercer bucle es para acumular el ancho de los extremos el número de veces necesario según el alto.
+         * Se usa alto como tope y se guarda en bordes.
+         */
+        for (int espacio = 0; espacio < alto; espacio ++){
+            bordes += String.format("|%s|\n", barra);
+        }
+
+        return tapas + bordes + tapas;
     }
 
     /**

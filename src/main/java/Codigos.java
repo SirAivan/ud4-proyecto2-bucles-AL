@@ -5,7 +5,7 @@
  * Un código de seguimiento es el número de envío seguido de un dígito de
  * control. Por ejemplo, el envío 1234 tiene el código 12348.
  *
- * @ivanalvarez
+ * @Ivan Alvarez
  */
 public class Codigos {
 
