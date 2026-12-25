@@ -77,7 +77,40 @@ public class PintorEtiquetas {
      */
     public String dibujarPila(int niveles) {
         // TODO
-        return "";
+        /*
+         * paquete representa cada uno de los paquetes de cada nivel, ahí se acumularan.
+         * espacio representa los dos espacios a la derecha en cada nivel.
+         * pila se usará para juntar espacio y paquete y devolverlo al final.
+         */
+
+        String paquete = "";
+        String espacio = "";
+        String pila = "";
+
+        /*
+         * El primer bucle va por filas, mientras las filas sean menores o iguales que los niveles el bucle sigue.
+         * El primer bucle anidado es para acumular los espacios, mientras el hueco libre sea menor que el nivel
+         * menos la fila actual el bucle sigue, es así para poner espacio solo a los niveles necesarios (el último no tiene).
+         * El segundo bucle anidado es para acumular en paquete, mientras el número de paquetes sea menor que la fila el bucle sigue.
+         * Al final de cada vuelta se junta el resultado en fila, añadiendo un salto de línea, luego
+         * se resetea paquete y espacio para volver a empezar de cero.
+         */
+        for (int fila = 1; fila <= niveles; fila++){
+
+            for (int hueco = 0; hueco < niveles - fila; hueco ++){
+                espacio += "  ";
+            }
+
+            for (int paquetes = 0; paquetes < fila; paquetes ++){
+                paquete += "[#]";
+            }
+
+            pila += String.format("%s%s\n",espacio, paquete);
+            paquete = "";
+            espacio = "";
+        }
+
+        return pila;
     }
 
     /**
