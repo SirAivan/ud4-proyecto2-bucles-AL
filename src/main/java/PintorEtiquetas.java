@@ -128,16 +128,35 @@ public class PintorEtiquetas {
      */
     public String dibujarCodigoBarras(int codigo, int altura) {
         // TODO
+        /*
+         * potencia es la potencia de 10 por la que hay que dividir el código.
+         * auxiliar es donde se guarda el resultado de ir dividiendo el código.
+         * ayuda es una copia del código para el resultado final.
+         * partes es la cuenta de cada barra en cada dígito.
+         * lineas es donde se guarda la línea completa del código y se apila sobre si misma.
+         * barras es donde se guarda el resultado final de lineas y se añade el numero del código.
+         */
         int potencia = 1;
         int auxiliar;
         int ayuda = codigo;
         int partes;
         String lineas = "";
-        String barras = "";
-
+        String barras;
+        /*
+         * El primer while calcula la potencia de 10 necesaria.
+         */
         while (codigo / potencia >= 10){
             potencia = potencia * 10;
         }
+        /*
+         * El segundo while guarda en auxiliar el dígito del que se van a sacar las barras.
+         * Luego retira ese dígito de código.
+         * Reduce la potencia.
+         * Y cuenta las partes (barras) que hay en ese dígito.
+         *
+         * El for crea las partes del codigo de barras en líneas, mientras el contador sea menor que las partes este proceso se repite (esto se hace en cada número).
+         * El if añade un espacio al final de cada conjunto de barras del dígito, excepto cuando la potencia es 0.
+         */
         while (potencia > 0){
             auxiliar = codigo / potencia;
             codigo = codigo % potencia;
@@ -151,9 +170,11 @@ public class PintorEtiquetas {
                 lineas += " ";
             }
         }
+        //El segundo for apila las líneas completas sobre sí mismas tantas veces como la altura.
         for (int contador = 1; contador < altura; contador ++){
             lineas += "\n" + lineas;
         }
+        //Barras guarda el resultado final juntando líneas y ayuda.
         barras = String.format("%s\n%d\n", lineas, ayuda);
         return barras;
     }
@@ -174,7 +195,15 @@ public class PintorEtiquetas {
      */
     public String dibujarTablaPrecios(CalculadoraEnvios calculadora, int maxKilos) {
         // TODO
-        return "";
+        int contador = 1;
+        double precio = 0;
+        String resultado = String.format("%4s | %9s\n------+----------\n", "Kilos", "Precio");
+        while (contador <= maxKilos){
+            precio = calculadora.calcularPrecio(contador);
+            resultado += String.format("%5d | %7.2f €\n",contador, precio);
+            contador ++;
+        }
+        return resultado;
     }
 
     /**
