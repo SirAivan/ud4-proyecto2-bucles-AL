@@ -128,7 +128,34 @@ public class PintorEtiquetas {
      */
     public String dibujarCodigoBarras(int codigo, int altura) {
         // TODO
-        return "";
+        int potencia = 1;
+        int auxiliar;
+        int ayuda = codigo;
+        int partes;
+        String lineas = "";
+        String barras = "";
+
+        while (codigo / potencia >= 10){
+            potencia = potencia * 10;
+        }
+        while (potencia > 0){
+            auxiliar = codigo / potencia;
+            codigo = codigo % potencia;
+            potencia = potencia / 10;
+            partes = auxiliar + 1;
+
+            for (int contador = 0; contador < partes; contador ++){
+                lineas += "|";
+            }
+            if (potencia > 0){
+                lineas += " ";
+            }
+        }
+        for (int contador = 1; contador < altura; contador ++){
+            lineas += "\n" + lineas;
+        }
+        barras = String.format("%s\n%d\n", lineas, ayuda);
+        return barras;
     }
 
     /**
