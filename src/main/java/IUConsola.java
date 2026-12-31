@@ -5,7 +5,7 @@ import java.util.Scanner;
  * y escribe en pantalla. Los cálculos los hacen sus colaboradores, que
  * recibe en el constructor.
  *
- * @author
+ * @Iván Álvarez
  */
 public class IUConsola {
 
@@ -37,6 +37,39 @@ public class IUConsola {
      */
     public void iniciar() {
         // TODO
+        int opcion = 0;
+        while (opcion != 7){
+            mostrarMenu();
+            opcion = leerEntero("Opción", 1, 7);
+            switch (opcion){
+                case 1:
+                    generarCodigo();
+                    break;
+                case 2:
+                    validarCodigo();
+                    break;
+                case 3:
+                    calcularEnvio();
+                    break;
+                case 4:
+                    calcularKilosMaximos();
+                    break;
+                case 5:
+                    dibujarPila();
+                    break;
+                case 6:
+                    mostrarTablaPrecios();
+                    break;
+                case 7:
+                    System.out.print("Hasta pronto");
+                    break;
+            }
+            if (opcion != 7) {
+                System.out.print("Pulsa Intro para continuar...");
+                teclado.nextLine();
+            }
+        }
+
     }
 
     private void mostrarMenu() {
@@ -93,7 +126,23 @@ public class IUConsola {
      */
     private int leerEntero(String mensaje, int min, int max) {
         // TODO
-        return 0;
+        boolean valido = false;
+        int numero = 0;
+        while (valido == false){
+            System.out.printf("%s [%d-%d]: ",mensaje,min,max);
+            if (teclado.hasNextInt()){
+                numero = teclado.nextInt();
+                if (numero < min || numero > max){
+                    System.out.println("Fuera de rango");
+                }else{
+                    valido = true;
+                }
+            } else {
+                System.out.println("Eso no es un número entero");
+            }
+            teclado.nextLine();
+        }
+        return numero;
     }
 
     /**
