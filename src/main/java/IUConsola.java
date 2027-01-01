@@ -37,7 +37,10 @@ public class IUConsola {
      */
     public void iniciar() {
         // TODO
+        // Creamos una variable donde se guarda lo que escoje el usuario.
         int opcion = 0;
+        // Mientras la variable no sea 7, se muestra el menú, y la opción pasa a ser el entero que escoja el usuario.
+        // Con un switch se decide que hace cada opción.
         while (opcion != 7){
             mostrarMenu();
             opcion = leerEntero("Opción", 1, 7);
@@ -126,8 +129,15 @@ public class IUConsola {
      */
     private int leerEntero(String mensaje, int min, int max) {
         // TODO
+        // Creamos una variable para poner en el while, que decide si el numero es valido o no.
+        // Creamos tambien una variable que represente el número escogido.
         boolean valido = false;
         int numero = 0;
+        /* Mientras el numero no sea valido, se manda el mensaje, si hasNext.Int da true el numero se valida y lee y se abre otra posibilidad.
+         * Si el numero es más pequeño que el minimo y más grande que el máximo se avisa que está fuera de rango.
+         * En cualquier otro caso valido pasa a ser true.
+         * En cambio si next.Int da falso se manda el aviso de que el numero no es entero.
+         */
         while (valido == false){
             System.out.printf("%s [%d-%d]: ",mensaje,min,max);
             if (teclado.hasNextInt()){
@@ -149,8 +159,26 @@ public class IUConsola {
      * Pide un número decimal hasta que se teclea uno mayor que 0.
      */
     private double leerDecimalPositivo(String mensaje) {
-        // TODO
-        return 0;
+        // repetimos el mismo concepto que el método anterior pero adaptándolo a double.
+        boolean valido = false;
+        double numero = 0;
+
+        while (valido == false){
+            System.out.printf("%s: ",mensaje);
+            if (teclado.hasNextDouble()){
+                numero = teclado.nextDouble();
+                if (numero <= 0){
+                    System.out.println("Debe ser mayor que 0");
+                } else{
+                    valido = true;
+                }
+            } else{
+                System.out.println("Eso no es un número decimal");
+            }
+            teclado.nextLine();
+        }
+
+        return numero;
     }
 
     /**
