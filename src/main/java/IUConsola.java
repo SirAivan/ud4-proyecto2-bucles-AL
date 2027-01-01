@@ -106,6 +106,15 @@ public class IUConsola {
 
     private void calcularEnvio() {
         // TODO (fíjate en generarCodigo y dibujarPila)
+        double peso = leerDecimalPositivo("Peso (kg)3");
+        int registro = leerEntero("Día de registro (1 lunes ... 7 domingo)", 1, 7 );
+        int habiles = leerEntero("Plazo en días hábiles",1,10);
+        double precio = calculadora.calcularPrecio(peso);
+        int naturales = calculadora.calcularDiasNaturales(registro,habiles);
+        int entrega = calculadora.calcularDiaEntrega(registro,habiles);
+
+        System.out.printf("Precio: %.2f €\n", precio);
+        System.out.printf("Se entrega dentro de %d día/s, el %s\n", naturales,nombreDia(entrega));
     }
 
     private void calcularKilosMaximos() {
@@ -173,7 +182,7 @@ public class IUConsola {
                     valido = true;
                 }
             } else{
-                System.out.println("Eso no es un número decimal");
+                System.out.println("Eso no es un número");
             }
             teclado.nextLine();
         }
