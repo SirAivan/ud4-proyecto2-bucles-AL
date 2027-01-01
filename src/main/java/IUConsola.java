@@ -121,9 +121,14 @@ public class IUConsola {
 
     private void calcularKilosMaximos() {
         // TODO
+        // Creamos las variables presupuesto y kilos para guardar los valores usando métodos auxiliares.
         double presupuesto = leerDecimalPositivo("Presupuesto (€)");
         int kilos = calculadora.calcularKilosMaximos(presupuesto);
 
+        /*
+         * Si los kilos son mayores que 0, el mensaje indica cuantos kilos se pueden comprar con el presupuesto dado.
+         * Si no, el mensaje indica que con ese presupuesto no se puede comprar nada.
+         */
         if (kilos > 0) {
             System.out.printf("Con %.2f € se pueden enviar hasta %d kg\n", presupuesto, kilos);
         } else{
