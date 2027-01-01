@@ -106,19 +106,29 @@ public class IUConsola {
 
     private void calcularEnvio() {
         // TODO (fíjate en generarCodigo y dibujarPila)
-        double peso = leerDecimalPositivo("Peso (kg)3");
+        // A cada variable se le asigna un método que le da su valor.
+        double peso = leerDecimalPositivo("Peso (kg)");
         int registro = leerEntero("Día de registro (1 lunes ... 7 domingo)", 1, 7 );
         int habiles = leerEntero("Plazo en días hábiles",1,10);
         double precio = calculadora.calcularPrecio(peso);
         int naturales = calculadora.calcularDiasNaturales(registro,habiles);
         int entrega = calculadora.calcularDiaEntrega(registro,habiles);
 
+        //luego se imprimen el precio y la entrega.
         System.out.printf("Precio: %.2f €\n", precio);
         System.out.printf("Se entrega dentro de %d día/s, el %s\n", naturales,nombreDia(entrega));
     }
 
     private void calcularKilosMaximos() {
         // TODO
+        double presupuesto = leerDecimalPositivo("Presupuesto (€)");
+        int kilos = calculadora.calcularKilosMaximos(presupuesto);
+
+        if (kilos > 0) {
+            System.out.printf("Con %.2f € se pueden enviar hasta %d kg\n", presupuesto, kilos);
+        } else{
+            System.out.printf("Con %.2f € no se puede enviar nada\n", presupuesto);
+        }
     }
 
     private void mostrarTablaPrecios() {
